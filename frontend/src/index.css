@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+@theme {
+  --color-brown: #685055;
+  --color-dark-brown: #4D3B3F;
+  --color-dark: #2B1F1A;
+  --color-bg: #F3EFE7;
+}
+
 * {
   box-sizing: border-box;
 }

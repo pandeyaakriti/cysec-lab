@@ -1,8 +1,10 @@
 //frontend/src/components/CipherInterface.tsx
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Check, Copy, LockKeyhole } from "lucide-react";
-const API_URL = import.meta.env.VITE_API_URL ?? "http://127.0.0.1:8000";
+import { ArrowLeft, Check, Copy} from "lucide-react";
+const API_URL = import.meta.env.VITE_API_URL;
+import Nav from "./nav";
+
 interface CipherInterfaceProps {
   title: string;
   entry: string;
@@ -72,18 +74,13 @@ async function copyResult() {
 }
 
   return (
-    <main className="min-h-screen bg-[#F2EFE7] text-[#292820]">
-      <nav className="px-6 md:px-16 py-6 border-b border-[#C9C3B5]">
-        <Link to="/" className="font-serif text-xl">
-          <LockKeyhole className="inline mr-2" size={18} />
-          CIPHER ARCHIVE
-        </Link>
-      </nav>
+    <main className="min-h-screen bg-bg text-dark-brown">
+      <Nav />
 
       <section className="max-w-3xl mx-auto px-6 py-14">
         <Link
           to="/"
-          className="text-sm text-[#777468] hover:text-black flex items-center gap-2"
+          className="text-sm text-[#777468] hover:text-dark flex items-center gap-2"
         >
           <ArrowLeft size={16} />
           Back to archive
@@ -98,12 +95,12 @@ async function copyResult() {
             {title}
           </h1>
 
-          <p className="text-[#777468] mt-4 leading-relaxed">
+          <p className="text-brown mt-4 leading-relaxed">
             {description}
           </p>
         </div>
 
-        <div className="mt-12 border-t border-[#C9C3B5] pt-8">
+        <div className="mt-12 border-t border-dark-brown pt-8">
           <p className="text-xs tracking-widest mb-4">
             MESSAGE INPUT
           </p>
@@ -113,7 +110,7 @@ async function copyResult() {
             onChange={(e) => setMessage(e.target.value)}
             placeholder="Enter your message here..."
             rows={5}
-            className="w-full bg-[#FAF9F5] border border-[#C9C3B5] p-4 outline-none focus:border-[#777468] resize-none"
+            className="w-full bg-[#FAF9F5] border border-dark-brown p-4 outline-none focus:border-[#777468] resize-none"
           />
 
           {showShift && (
@@ -148,7 +145,7 @@ async function copyResult() {
                   }}
                   className={`px-6 py-3 border text-sm capitalize transition-colors ${
                     action === item
-                      ? "bg-[#292820] text-[#F2EFE7] border-[#292820]"
+                      ? "bg-brown text-[#F2EFE7] hover:bg-dark-brown"
                       : "border-[#C9C3B5] hover:bg-[#E9E5DA]"
                   }`}
                 >
@@ -161,9 +158,9 @@ async function copyResult() {
           <button
             onClick={handleSubmit}
             disabled={loading}
-            className="mt-8 w-full bg-[#292820] text-[#F2EFE7] py-4 hover:bg-[#454337] disabled:opacity-50"
+            className="mt-8 w-full bg-brown text-[#F2EFE7] py-4 hover:bg-dark-brown disabled:opacity-50"
           >
-            {loading ? "PROCESSING..." : "PROCESS MESSAGE →"}
+            {loading ? "PROCESSING..." : "PROCESS MESSAGE "}
           </button>
 
           {error && (
