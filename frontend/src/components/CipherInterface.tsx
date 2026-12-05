@@ -1,7 +1,9 @@
 //frontend/src/components/CipherInterface.tsx
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Check, Copy} from "lucide-react";
+import { ArrowLeft, BookOpen, Check, Copy} from "lucide-react";
+import LearnPanel from "./LearnPanel";
+import type { LearnData } from "./LearnPanel";
 const API_URL = import.meta.env.VITE_API_URL;
 import Nav from "./nav";
 
@@ -11,6 +13,7 @@ interface CipherInterfaceProps {
   description: string;
   endpoint: string;
   showShift?: boolean;
+  learnData?: LearnData;
 }
 
 function CipherInterface({
@@ -19,6 +22,7 @@ function CipherInterface({
   description,
   endpoint,
   showShift = false,
+  learnData,
 }: CipherInterfaceProps) {
   const [message, setMessage] = useState<string>("");
   const [shift, setShift] = useState<number>(3);
@@ -27,7 +31,7 @@ function CipherInterface({
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string>("");
   const [copied, setCopied] = useState(false);
-
+  const [showLearn, setShowLearn] = useState(false);
   async function handleSubmit() {
   if (!message.trim()) {
     setError("Please enter a message first.");
@@ -87,17 +91,30 @@ async function copyResult() {
         </Link>
 
         <div className="mt-12">
-          <p className="text-xs tracking-widest text-[#898477]">
-            ENTRY {entry}
-          </p>
+        <p className="text-xs tracking-widest text-[#898477]">ENTRY {entry}</p>
 
-          <h1 className="font-serif text-5xl mt-4">
-            {title}
-          </h1>
+        <div className="mt-4 flex flex-wrap items-center gap-4">
+            <h1 className="font-serif text-5xl">{title}</h1>
 
-          <p className="text-brown mt-4 leading-relaxed">
-            {description}
-          </p>
+            {learnData && (
+            <button
+                onClick={() => setShowLearn((v) => !v)}
+                aria-expanded={showLearn}
+                className={`flex items-center gap-2 border border-dark-brown px-4 py-2 text-xs tracking-widest transition-colors ${
+                showLearn
+                    ? "bg-brown text-[#F2EFE7]"
+                    : "hover:bg-[#E9E5DA]"
+                }`}
+            >
+                <BookOpen size={14} />
+                {showLearn ? "CLOSE" : "LEARN"}
+            </button>
+            )}
+        </div>
+
+        <p className="text-brown mt-4 leading-relaxed">{description}</p>
+
+        {learnData && showLearn && <LearnPanel data={learnData} />}
         </div>
 
         <div className="mt-12 border-t border-dark-brown pt-8">
